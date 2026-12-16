@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheGuard — AI-Powered Women's Safety & Legal Awareness</title>
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div id="liveSosBanner" class="live-sos-banner hidden">
+        <div class="banner-content">
+            <span class="pulse-dot"></span>
+            <strong>LIVE LOCATION SHARING ACTIVE</strong> — Your GPS coordinates are currently visible for emergency sharing.
+        </div>
+        <button id="bannerStopSosBtn" class="btn-stop-banner">Stop Sharing Now</button>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="brand" data-section="home">
+                <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
+                    <path d="M24 4L8 11V23C8 33.5 14.8 42.9 24 46C33.2 42.9 40 33.5 40 23V11L24 4Z" fill="url(#shieldGrad)" stroke="#F472B6" stroke-width="2"/>
+                    <path d="M24 14C21.5 18 19 21.5 19 25C19 27.8 21.2 30 24 30C26.8 30 29 27.8 29 25C29 21.5 26.5 18 24 14Z" fill="#FFFFFF"/>
+                    <path d="M16 25C16 28.5 19.5 32 24 33C28.5 32 32 28.5 32 25" stroke="#FBCFE8" stroke-width="2.2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="shieldGrad" x1="8" y1="4" x2="40" y2="46" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6B21A8"/>
+                            <stop offset="1" stop-color="#DB2777"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div>
+                    <span class="brand-name">SheGuard</span>
+                    <span class="brand-tagline">Awareness • Assistance • Empowerment</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-item active" data-section="home">Home</a>
+                <a href="#rights" class="nav-item" data-section="rights">Legal Awareness</a>
+                <a href="#assistant" class="nav-item" data-section="assistant">AI Assistant</a>
+                <a href="#sos" class="nav-item nav-sos-pill" data-section="sos">SOS Emergency</a>
+                <a href="#nearby" class="nav-item" data-section="nearby">Nearby Help</a>
+                <a href="#guidance" class="nav-item" data-section="guidance">Safety Guidance</a>
+                <a href="#quiz" class="nav-item" data-section="quiz">Quiz</a>
+                <a href="#about" class="nav-item" data-section="about">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section id="home" class="page-section active">
+            <div class="hero-card">
+                <div class="hero-text">
+                    <span class="badge">AI-Powered Legal Awareness & Safety Platform</span>
+                    <h1>Empowering Women Through Knowledge, Rapid Help & Legal Rights</h1>
+                    <p>Understand verified Indian laws in English and Kannada, get instant AI-assisted legal guidance, locate nearby police and Sakhi support centres, and share your live GPS location safely with explicit consent.</p>
+                    <div class="hero-actions">
+                        <button type="button" class="btn-primary" onclick="navigateTo('assistant')">Ask AI Legal Assistant</button>
+                        <button type="button" class="btn-danger" onclick="navigateTo('sos')">Open SOS Emergency</button>
+                        <button type="button" class="btn-secondary" onclick="navigateTo('rights')">Know Your Rights</button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="helpline-box">
+                        <h3>24x7 Verified Indian Helplines</h3>
+                        <ul>
+                            <li><strong>112</strong> — National Emergency Response</li>
+                            <li><strong>181</strong> — Women Helpline & Sakhi Centres</li>
+                            <li><strong>1930</strong> — National Cyber Crime Helpline</li>
+                            <li><strong>15100</strong> — NALSA Free Legal Aid</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-heading">Platform Modules</h2>
+            <div class="grid-3">
+                <div class="feature-card" onclick="navigateTo('rights')">
+                    <div class="card-icon">⚖️</div>
+                    <h3>Know Your Rights</h3>
+                    <p>Constitutional, workplace (POSH), domestic violence (PWDVA), cyber laws, and Zero FIR rights explained simply.</p>
+                </div>
+                <div class="feature-card" onclick="navigateTo('assistant')">
+                    <div class="card-icon">🤖</div>
+                    <h3>Bilingual AI & Voice Assistant</h3>
+                    <p>Ask legal awareness questions by typing or speaking in English or Kannada with instant spoken responses.</p>
+                </div>
+                <div class="feature-card" onclick="navigateTo('sos')">
+                    <div class="card-icon">🚨</div>
+                    <h3>Explicit-Consent GPS SOS</h3>
+                    <p>Manually activate emergency location sharing, generate an OpenStreetMap link, and alert trusted contacts via WhatsApp/SMS.</p>
+                </div>
+                <div class="feature-card" onclick="navigateTo('nearby')">
+                    <div class="card-icon">📍</div>
+                    <h3>Nearby Support Centres</h3>
+                    <p>Interactive map to find nearby police stations, hospitals, women's help centres, and legal aid with directions.</p>
+                </div>
+                <div class="feature-card" onclick="navigateTo('guidance')">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Practical Safety Guidance</h3>
+                    <p>Step-by-step action checklists for online harassment, workplace issues, domestic abuse, and cybercrime reporting.</p>
+                </div>
+                <div class="feature-card" onclick="navigateTo('quiz')">
+                    <div class="card-icon">🎓</div>
+                    <h3>Legal Awareness Quiz</h3>
+                    <p>Test your legal knowledge with instant explanations and track your learning progress over time.</p>
+                </div>
+            </div>
+
+            <div class="notifications-panel">
+                <div class="panel-header">
+                    <h2>📢 Awareness Notifications & Legal Updates</h2>
+                    <span class="tag">Verified Resources</span>
+                </div>
+                <div id="notificationsList" class="grid-2">
+                    <p>Loading awareness updates...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="rights" class="page-section">
+            <div class="section-header">
+                <h1>Know Your Legal Rights (India)</h1>
+                <p>Clear, verified summaries of laws protecting women in India. Educational awareness only.</p>
+            </div>
+
+            <div class="grid-2">
+                <article class="info-card">
+                    <span class="pill">Constitutional Rights</span>
+                    <h3>Equality, Dignity & Fundamental Protections</h3>
+                    <ul>
+                        <li><strong>Article 14:</strong> Guarantees equality before the law and equal protection of laws.</li>
+                        <li><strong>Article 15(1) & 15(3):</strong> Prohibits discrimination on the ground of sex and empowers the State to make special provisions for women.</li>
+                        <li><strong>Article 21:</strong> Guarantees the fundamental right to life, personal liberty, safety, and living with human dignity.</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <span class="pill">Workplace Rights</span>
+                    <h3>POSH Act, 2013 & Maternity Protection</h3>
+                    <ul>
+                        <li><strong>Internal Complaints Committee (ICC):</strong> Mandatory in every workplace with 10 or more employees under the POSH Act, 2013.</li>
+                        <li><strong>SHe-Box Portal:</strong> Online complaint management system for both public and private sector employees.</li>
+                        <li><strong>Maternity Benefit Act:</strong> Entitles eligible women to 26 weeks of paid maternity leave and equal remuneration rights.</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <span class="pill">Domestic Violence</span>
+                    <h3>Protection of Women from Domestic Violence Act, 2005</h3>
+                    <ul>
+                        <li><strong>Comprehensive Protection:</strong> Covers physical, sexual, verbal, emotional, and economic abuse.</li>
+                        <li><strong>Right to Reside:</strong> Protects a woman's right to live in the shared household without unlawful eviction.</li>
+                        <li><strong>Reliefs Available:</strong> Protection orders, residence orders, monetary maintenance, and custody orders via Protection Officers or Sakhi Centres.</li>
+                    </ul>
+                </article>
+                                <article class="info-card">
+                    <span class="pill">Cyber Safety</span>
+                    <h3>Online Harassment & Digital Privacy Laws</h3>
+                    <ul>
+                        <li><strong>IT Act Sections 66E, 67 & 67A:</strong> Punishes violation of bodily privacy, capturing/sharing private images without consent, and obscene content.</li>
+                        <li><strong>BNS Cyber Stalking & Defamation:</strong> Online stalking, morphing, blackmail, and impersonation are criminal offences.</li>
+                        <li><strong>Immediate Action:</strong> Report at <strong>cybercrime.gov.in</strong> or dial <strong>1930</strong>.</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <span class="pill">Complaint Procedures</span>
+                    <h3>Zero FIR & Police Station Rights</h3>
+                    <ul>
+                        <li><strong>Zero FIR:</strong> You can file an FIR at <em>any</em> police station in India regardless of where the incident took place.</li>
+                        <li><strong>Night Arrest Protection:</strong> Under BNSS Section 43(5), no woman can be arrested after sunset and before sunrise without prior Judicial Magistrate permission.</li>
+                        <li><strong>Privacy in Statement:</strong> Statements in sensitive offences must be recorded by a woman police officer in a safe, private setting.</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <span class="pill">Free Legal Aid</span>
+                    <h3>NALSA & District Legal Services Authorities</h3>
+                    <ul>
+                        <li><strong>Section 12(c) Entitlement:</strong> Every woman in India is entitled to <strong>free legal aid</strong> regardless of income or financial status.</li>
+                        <li><strong>What Is Covered:</strong> Free lawyer representation, court fee waivers, legal drafting, and Lok Adalat mediation.</li>
+                        <li><strong>How to Access:</strong> Call <strong>15100</strong> or visit your nearest District Legal Services Authority (DLSA).</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="assistant" class="page-section">
+            <div class="section-header">
+                <h1>AI Legal Awareness & Voice Assistant</h1>
+                <p>Ask questions in <strong>English</strong> or <strong>Kannada (ಕನ್ನಡ)</strong> via text or voice.</p>
+            </div>
+
+            <div class="chat-wrapper">
+                <div class="chat-controls">
+                    <div class="lang-switch">
+                        <label for="chatLanguage"><strong>Language / ಭಾಷೆ:</strong></label>
+                        <select id="chatLanguage">
+                            <option value="en">English</option>
+                            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        </select>
+                    </div>
+                    <div class="voice-toggles">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoSpeakToggle" checked>
+                            🔊 Speak AI Reply Aloud
+                        </label>
+                        <button type="button" id="stopSpeakBtn" class="btn-small">⏹ Stop Audio</button>
+                    </div>
+                </div>
+
+                <div class="prompt-chips">
+                    <button type="button" class="chip" onclick="sendQuickPrompt('What is a Zero FIR and how do I file one?')">What is a Zero FIR?</button>
+                    <button type="button" class="chip" onclick="sendQuickPrompt('How do I report online harassment or morphed photos in India?')">Report Cyber Harassment</button>
+                    <button type="button" class="chip" onclick="sendQuickPrompt('What are my rights under the POSH Act at my workplace?')">Workplace POSH Rights</button>
+                    <button type="button" class="chip" onclick="sendQuickPrompt('How can a woman get free legal aid in India?')">Free Legal Aid (15100)</button>
+                    <button type="button" class="chip" onclick="sendQuickPrompt('ಮಹಿಳೆಯರಿಗೆ ಉಚಿತ ಕಾನೂನು ನೆರವು ಹೇಗೆ ಸಿಗುತ್ತದೆ?')">ಕನ್ನಡ: ಉಚಿತ ಕಾನೂನು ನೆರವು</button>
+                </div>
+
+                <div id="chatBox" class="chat-box">
+                    <div class="msg bot-msg">
+                        <strong>SheGuard AI:</strong> Namaste! Ask me any question about women's legal rights, workplace safety, domestic violence protection, cybercrime reporting, or free legal aid in English or Kannada.
+                        <div class="disclaimer-note">Educational legal awareness only — not professional legal advice.</div>
+                    </div>
+                </div>
+
+                <div id="voiceStatus" class="voice-status hidden">🎙️ Listening... Speak your question clearly.</div>
+
+                <form id="chatForm" class="chat-input-bar">
+                    <button type="button" id="voiceInputBtn" class="btn-mic" title="Speak Question">🎤 Voice</button>
+                    <input type="text" id="chatInput" placeholder="Type or click Voice to ask in English or Kannada..." required>
+                    <button type="submit" class="btn-primary">Send</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="sos" class="page-section">
+            <div class="section-header">
+                <h1>GPS-Based SOS Emergency System</h1>
+                <p>Privacy-first emergency support: GPS activates <strong>only</strong> when you press the SOS button and grant browser permission.</p>
+            </div>
+
+            <div class="sos-grid">
+                <div class="sos-control-card">
+                    <div class="privacy-badge">🔒 Zero Background Tracking • Explicit Consent Only</div>
+                    <button type="button" id="activateSosBtn" class="sos-big-btn">
+                        <span>SOS</span>
+                        <small>TAP TO SHARE LOCATION</small>
+                    </button>
+                    <button type="button" id="stopSosBtn" class="btn-stop-sos hidden">⏹ Stop Location Sharing</button>
+
+                    <div id="sosStatusBox" class="sos-status-box">
+                        <p><strong>Status:</strong> Standby. Your location is not being accessed or shared.</p>
+                    </div>
+
+                    <div id="sosShareCard" class="sos-share-card hidden">
+                        <h3>Emergency Location Ready</h3>
+                        <p id="coordsDisplay"></p>
+                        <div class="share-links">
+                            <a id="openMapLink" href="#" target="_blank" class="btn-secondary">🗺️ View on OpenStreetMap</a>
+                            <button type="button" id="copySosBtn" class="btn-secondary">📋 Copy Alert Message</button>
+                            <a id="whatsappShareBtn" href="#" target="_blank" class="btn-whatsapp">💬 Send via WhatsApp</a>
+                            <a id="smsShareBtn" href="#" class="btn-primary">📩 Send via SMS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacts-card">
+                    <h3>Trusted Emergency Contacts</h3>
+                    <p class="muted-text">Add family members or friends to receive your SOS alert link.</p>
+
+                    <form id="addContactForm" class="contact-form">
+                        <input type="text" id="contactName" placeholder="Contact Name (e.g., Amma, Sister)" required>
+                        <input type="tel" id="contactPhone" placeholder="Phone Number (with country code)" required>
+                        <input type="text" id="contactRelation" placeholder="Relation (e.g., Mother, Friend)" required>
+                        <button type="submit" class="btn-primary">Add Contact</button>
+                    </form>
+
+                    <div id="contactsList">
+                        <p>Loading contacts...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nearby" class="page-section">
+            <div class="section-header">
+                <h1>Nearby Support Centres & Emergency Services</h1>
+                <p>Find police stations, hospitals, women's support centres, and legal aid facilities near you.</p>
+            </div>
+
+            <div class="map-toolbar">
+                <button type="button" id="locateMeMapBtn" class="btn-primary">📍 Use My Live GPS</button>
+                <select id="facilityFilter">
+                    <option value="all">All Support Services</option>
+                    <option value="police">Police Stations</option>
+                    <option value="hospital">Hospitals & Medical Aid</option>
+                    <option value="support">Women Support & Legal Aid Centres</option>
+                </select>
+                <button type="button" id="demoCityBtn" class="btn-secondary">🏙️ Demo Location (Bengaluru)</button>
+            </div>
+
+            <div id="mapStatus" class="map-status">Click <strong>"Use My Live GPS"</strong> (or Demo Location) to load nearby support centres on the map.</div>
+
+            <div class="map-layout">
+                <div id="supportMap" class="leaflet-map"></div>
+                <div class="places-sidebar">
+                    <h3>Nearby Facilities</h3>
+                    <div id="placesList" class="places-list">
+                        <p class="muted-text">No location selected yet. Grant GPS permission or select Demo Location to scan nearby services.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="guidance" class="page-section">
+                    <div class="section-header">
+                <h1>Practical Safety Guidance & Action Checklists</h1>
+                <p>Clear, step-by-step actions to protect yourself and preserve evidence in critical situations.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="guide-card">
+                    <h3>💻 Online Harassment & Cyberstalking</h3>
+                    <ol>
+                        <li><strong>Do Not Delete Anything:</strong> Take full-screen screenshots showing URLs, usernames, dates, and messages.</li>
+                        <li><strong>Lock Down Privacy:</strong> Enable two-factor authentication (2FA), switch social accounts to private, and block the harasser.</li>
+                        <li><strong>Report Officially:</strong> File a complaint on <strong>cybercrime.gov.in</strong> or call <strong>1930</strong> immediately.</li>
+                    </ol>
+                </div>
+
+                <div class="guide-card">
+                    <h3>🏢 Workplace Harassment</h3>
+                    <ol>
+                        <li><strong>Document Every Incident:</strong> Maintain a dated log of messages, emails, witnesses, and incidents.</li>
+                        <li><strong>Approach the ICC:</strong> Submit a written complaint to your organization's Internal Complaints Committee within 3 months.</li>
+                        <li><strong>Use SHe-Box:</strong> If your workplace lacks an ICC or fails to act, file directly on the Government's <strong>SHe-Box</strong> portal or call <strong>181</strong>.</li>
+                    </ol>
+                </div>
+
+                <div class="guide-card">
+                    <h3>🏠 Domestic Violence</h3>
+                    <ol>
+                        <li><strong>Prioritize Immediate Safety:</strong> Move to a safe room or trusted neighbor's home and keep essential IDs/documents accessible.</li>
+                        <li><strong>Seek Medical Documentation:</strong> Visit a government or registered hospital to record any injuries legally (MLC).</li>
+                        <li><strong>Contact Sakhi / 181:</strong> Call <strong>181</strong> or visit a Sakhi One Stop Centre for shelter, Protection Officer help, and free legal aid.</li>
+                    </ol>
+                </div>
+
+                <div class="guide-card">
+                    <h3>🚨 Immediate Physical Emergency</h3>
+                    <ol>
+                        <li><strong>Dial 112 Immediately:</strong> Connects directly to police, ambulance, and emergency response across India.</li>
+                        <li><strong>Activate SheGuard SOS:</strong> Share your live OpenStreetMap link with trusted contacts via WhatsApp or SMS.</li>
+                        <li><strong>Move Toward Crowded, Well-Lit Areas:</strong> Enter a public shop, metro station, hospital, or police outpost.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="page-section">
+            <div class="section-header">
+                <h1>Legal Awareness Quiz</h1>
+                <p>Test your knowledge of Indian women's rights and track your learning progress.</p>
+            </div>
+
+            <div class="quiz-layout">
+                <div class="quiz-main-card">
+                    <div id="quizProgressHeader" class="quiz-header">
+                        <span id="questionCounter">Question 1 of 8</span>
+                        <span id="liveScoreBadge">Score: 0</span>
+                    </div>
+
+                    <div id="quizContent">
+                        <p>Loading quiz questions...</p>
+                    </div>
+
+                    <div id="quizFeedback" class="quiz-feedback hidden"></div>
+
+                    <div class="quiz-actions">
+                        <button type="button" id="nextQuestionBtn" class="btn-primary hidden">Next Question →</button>
+                        <button type="button" id="restartQuizBtn" class="btn-secondary hidden">Retake Quiz</button>
+                    </div>
+                </div>
+
+                <div class="quiz-history-card">
+                    <h3>📊 Your Learning Progress</h3>
+                    <p class="muted-text">Recent quiz attempts saved locally:</p>
+                    <ul id="quizHistoryList" class="history-list">
+                        <li>No attempts recorded yet.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="section-header">
+                <h1>About SheGuard</h1>
+                <p>Awareness • Assistance • Empowerment</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Our Mission</h3>
+                <p><strong>SheGuard</strong> is an engineering community project created to bridge the gap between women's legal rights on paper and accessible, real-world safety support. By combining bilingual AI legal education (English & Kannada), explicit-consent GPS emergency tools, and verified public support directories, SheGuard empowers women to act with confidence and clarity.</p>
+
+                <h3 style="margin-top: 1.5rem;">Ethical & Privacy Principles</h3>
+                <ul>
+                    <li><strong>Explicit Consent Only:</strong> GPS location is accessed only when manually triggered by the user and can be stopped with one click.</li>
+                    <li><strong>No Location Tracking Logs:</strong> Live coordinates are never stored in the backend database.</li>
+                    <li><strong>Educational Transparency:</strong> AI responses clearly distinguish legal awareness from professional legal representation.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p><strong>SheGuard</strong> — Awareness • Assistance • Empowerment | Built for Women's Safety & Legal Literacy</p>
+        <p class="footer-sub">National Emergency: 112 • Women Helpline: 181 • Cyber Crime: 1930 • Free Legal Aid: 15100</p>
+    </footer>
+
+    <script src="https://unpkg.com"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+
